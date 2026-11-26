@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ProductRepository extends CrudRepository<Product, Long> {
-    Optional<Product> findByProductId(Long productId);
+    Optional<Product> findByProductName(String productName);
+    List<Product> findByStockQuantity(Integer stockQuantity);
 }
 

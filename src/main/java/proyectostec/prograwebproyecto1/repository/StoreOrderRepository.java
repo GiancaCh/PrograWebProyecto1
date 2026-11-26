@@ -3,10 +3,9 @@ package proyectostec.prograwebproyecto1.repository;
 import org.springframework.data.repository.CrudRepository;
 import proyectostec.prograwebproyecto1.data.StoreOrder;
 
-import java.util.Optional;
+import java.util.List;
 
 public interface StoreOrderRepository extends CrudRepository<StoreOrder, Long> {
-    Optional<StoreOrder> findByOrderId(Long orderId);
-    Optional<StoreOrder> findByUserId(Long UserId);
-    Optional<StoreOrder> findByProductId(Long productId);
+    List<StoreOrder> findByUserId(Long userId);
+    List<StoreOrder> findByProductId(Long productId);
 }
