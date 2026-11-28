@@ -17,11 +17,6 @@ public class ControladorDeRutas {
         return "paginaprincipal";
     }
 
-    @GetMapping("/menu_productos")
-    public String MenuDeProductos() {
-        return "menuproductos";
-    }
-
     @GetMapping("/realizar_pedidos")
     public String CreacionPedidos() {
         return "crearpedidos";

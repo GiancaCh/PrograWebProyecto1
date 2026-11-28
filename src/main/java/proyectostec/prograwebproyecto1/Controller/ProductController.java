@@ -1,0 +1,23 @@
+package proyectostec.prograwebproyecto1.Controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import proyectostec.prograwebproyecto1.service.ProductService;
+
+@Controller
+public class ProductController {
+
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
+    @GetMapping("/menu_productos")
+    public String MenuDeProductos(Model model) {
+        model.addAttribute("products", productService.getAllProduct());
+        return "menuproductos";
+    }
+
+}
