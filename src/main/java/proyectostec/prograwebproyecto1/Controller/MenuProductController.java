@@ -6,11 +6,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import proyectostec.prograwebproyecto1.service.ProductService;
 
 @Controller
-public class ProductController {
+public class MenuProductController {
 
     private final ProductService productService;
 
-    public ProductController(ProductService productService) {
+    public MenuProductController(ProductService productService) {
         this.productService = productService;
     }
 

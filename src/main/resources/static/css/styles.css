@@ -88,6 +88,12 @@ h1 {
     font-weight: bold;
 }
 
+.stock_producto {
+    color: #777777;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
 .tabla {
     width: 100%;
     border-collapse: collapse;
