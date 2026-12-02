@@ -6,15 +6,15 @@ body {
 }
 
 h1 {
-    color: #1E3F20;
+    color: #274060;
 }
 
-/* navegacion */
+/* NAVEGACION */
 .barra_navegacion {
     display: flex;
     align-items: center;
     gap: 25px;
-    background-color: seagreen;
+    background-color: #335C81;
     padding: 10px 30px;
 }
 
@@ -46,9 +46,10 @@ h1 {
     border-radius: 8px;
     padding: 20px;
     margin-top: 20px;
+
 }
 
-/* ====== CUADRO DE PRODUCTOS ====== */
+/* CUADRO DE PRODUCTOS */
 #lista_productos {
     text-align: center;
 }
@@ -73,18 +74,27 @@ h1 {
 }
 
 .cuadro_pequeno img {
-    width: 65px;
-    height: 65px;
+    width: 60px;
+    height: 60px;
 }
 
-/* TABLAS */
+.stock_disponible {
+    color: #5be363;
+    font-weight: bold;
+}
+
+.stock_agotado {
+    color: #ff4444;
+    font-weight: bold;
+}
+
 .tabla {
     width: 100%;
     border-collapse: collapse;
 }
 
 .tabla th {
-    background-color: #1E3F20;
+    background-color: #274060;
     color: #ffffff;
     text-align: left;
     padding: 10px;
@@ -99,11 +109,10 @@ h1 {
     text-align: center;
     font-size: 20px;
     font-weight: bold;
-    color: seagreen;
+    color: #335C81;
     margin-top: 25px;
 }
 
-/* FORMULARIOS */
 label {
     display: block;
     margin-top: 15px;
@@ -124,7 +133,7 @@ textarea {
 .boton {
     margin-top: 20px;
     padding: 10px 20px;
-    background-color: #1E3F20;
+    background-color: #274060;
     color: #ffffff;
     border: none;
     border-radius: 4px;
@@ -133,11 +142,11 @@ textarea {
 }
 
 .boton:hover {
-    background-color: #4A7856;
+    background-color: #5899E2;
 }
 
 .pie_pagina {
-    background-color: seagreen;
+    background-color: #335C81;
     color: #ffffff;
     text-align: center;
     padding: 20px;
@@ -154,5 +163,5 @@ textarea {
 
 .pie_pagina a:hover {
     text-decoration: underline;
-    color: darkgreen;
+    color: #65AFFF;
 }

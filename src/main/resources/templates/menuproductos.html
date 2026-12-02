@@ -17,65 +17,112 @@
 
     <div class="cuadro" id="lista_productos">
         <div class="cuadro_pequeno">
-            <img th:src="@{/iconos/manzana.svg}" alt="banano">
-
+            <img th:src="@{/iconos/manzana.svg}" alt="manzana roja">
+            <h3 th:text="${products[0].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[0].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[0].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[0].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
-            <img th:src="@{/iconos/banano.svg}" alt="manzana roja">
-
+            <img th:src="@{/iconos/banano.svg}" alt="banano">
+            <h3 th:text="${products[1].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[1].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[1].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[1].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/refresco_cola.svg}" alt="Refresco de cola">
-
+            <h3 th:text="${products[2].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[2].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[2].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[2].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/jugo_naranja.svg}" alt="Jugo de naranja en caja">
-
+            <h3 th:text="${products[3].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[3].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[3].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[3].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/botella_agua.svg}" alt="Botella de agua">
-
+            <h3 th:text="${products[4].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[4].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[4].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[4].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/cafe_frio.svg}" alt="Café frio en lata/botella">
-
+            <h3 th:text="${products[5].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[5].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[5].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[5].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/papas.svg}" alt="Papas tostadas">
-
+            <h3 th:text="${products[6].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[6].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[6].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[6].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/galletas.svg}" alt="Galletas dulces rellenas">
-
+            <h3 th:text="${products[7].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[7].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[7].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[7].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/barra_chocolate.svg}" alt="Barra de chocolate">
-
+            <h3 th:text="${products[8].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[8].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[8].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[8].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/sopa_instantanea.svg}" alt="Sopa instantanea en vaso">
-
+            <h3 th:text="${products[9].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[9].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[9].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[9].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
-            <img th:src="@{/iconos/pan_cuadrado.svg}" alt="Pan cuadrado/bollio de pan">
-
+            <img th:src="@{/iconos/pan_cuadrado.svg}" alt="Pan cuadrado/bollito de pan">
+            <h3 th:text="${products[10].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[10].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[10].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[10].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/leche.svg}" alt="Leche en caja 1L">
-
+            <h3 th:text="${products[11].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[11].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[11].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[11].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/huevo.svg}" alt="Huevo">
-
+            <h3 th:text="${products[12].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[12].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[12].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[12].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/atun.svg}" alt="Atun en lata">
-
+            <h3 th:text="${products[13].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[13].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[13].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[13].stockQuantity > 0}">Fuera de stock</p>
         </div>
         <div class="cuadro_pequeno">
             <img th:src="@{/iconos/helado.svg}" alt="Helado de paleta">
-
+            <h3 th:text="${products[14].productName}">Nombre</h3>
+            <p th:text="'₡' + ${products[14].unitPrice}">₡0</p>
+            <p class="stock_disponible" th:if="${products[14].stockQuantity > 0}">Disponible</p>
+            <p class="stock_agotado" th:unless="${products[14].stockQuantity > 0}">Fuera de stock</p>
         </div>
+    </div>
+
     </div>
 </main>
 

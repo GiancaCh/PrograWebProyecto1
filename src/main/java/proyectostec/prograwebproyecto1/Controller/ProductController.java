@@ -20,4 +20,10 @@ public class ProductController {
         return "menuproductos";
     }
 
+    @GetMapping("/realizar_pedidos")
+    public String creacionPedidos(Model model) {
+        model.addAttribute("products", productService.getAllProduct());
+        return "crearpedidos";
+    }
+
 }

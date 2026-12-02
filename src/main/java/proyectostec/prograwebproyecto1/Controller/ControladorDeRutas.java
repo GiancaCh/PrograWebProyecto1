@@ -17,11 +17,6 @@ public class ControladorDeRutas {
         return "paginaprincipal";
     }
 
-    @GetMapping("/realizar_pedidos")
-    public String CreacionPedidos() {
-        return "crearpedidos";
-    }
-
     @GetMapping("/pedidos_realizados")
     public String PedidosCreados() {
         return "pedidosrealizados";
