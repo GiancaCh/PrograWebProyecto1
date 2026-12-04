@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import proyectostec.prograwebproyecto1.data.User;
 import proyectostec.prograwebproyecto1.repository.UserRepository;
 
+import java.util.Locale;
 import java.util.Optional;
 
 @Service
@@ -27,5 +28,22 @@ public class UserService {
 
     public Iterable<User> getAllUser(){
         return userRepository.findAll();
+    }
+
+    public User registrarUsuario(String userFullName, String username, String rawPassword) {
+        String cleanUsername = username.trim().toLowerCase();
+
+        if (userRepository.findByUsername(cleanUsername).isPresent()) {
+            throw new IllegalArgumentException("El nombre de usuario ya existe.");
+        }
+
+        User newUser = new User();
+        newUser.setUserFullName(userFullName);
+        newUser.setUsername(username.trim());
+        newUser.setEmail(cleanUsername + "@gmail.com");
+        newUser.setPassword(passwordEncoder.encode(rawPassword));
+        newUser.setUserType(User.Type.REGULAR);
+
+        return userRepository.save(newUser);
     }
 }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear cuenta</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <main class="cuadro">
+        <h1>Registrarse</h1>
+
+        <div class="cuadro">
+            <p th:if="${error}" th:text="${error}" style="color: red"></p>
+
+            <form th:action="@{register}" method="post">
+                <div>
+                    <label for="userFullName">Nombre completo</label>
+                    <input type="text" id="userFullName" name="userFullName" required maxlength="50" placeholder="Ej. Adrian Bermúdez Romero">
+                </div>
+                <div>
+                    <label for="username">Nombre de usuario</label>
+                    <input type="text" id="username" name="username" required maxlength="20" placeholder="Ej. AdrianRomero18">
+                    <small>Tu correo se generará automáticamente como: usuario@gmail.com</small>
+                </div>
+                <div>
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required max="30">
+                    <button type="button" onclick="mostrarClave()">Ver / Ocultar</button>
+                </div>
+                <div>
+                    <button type="submit" class="boton">Crear cuenta</button>
+                </div>
+            </form>
+            <p><a th:href="@{/}">¿Ya tenés cuenta? Iniciá sesión</a></p>
+        </div>
+    </main>
+
+    <script>
+        function mostrarClave() {
+            const input = document.getElementById("password");
+            input.type = input.type === "password" ? "text" : "password";
+        }
+    </script>
+
+</body>
+</html>

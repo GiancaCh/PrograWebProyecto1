@@ -32,7 +32,7 @@ public class SecurityConfig {
                 csrf -> csrf.ignoringRequestMatchers("/api/**")
             )
             .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/api/**", "/", "/css/**", "/imagenes/**").permitAll()
+                .requestMatchers("/api/**", "/", "/register","/css/**", "/imagenes/**").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().hasAnyRole("REGULAR", "ADMIN")
             )
