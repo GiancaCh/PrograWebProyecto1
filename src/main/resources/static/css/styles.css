@@ -35,9 +35,11 @@ h1 {
 
 /* CONTENIDO */
 .contenedor {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 90vh;
 }
 
 .cuadro {
@@ -170,4 +172,19 @@ textarea {
 .pie_pagina a:hover {
     text-decoration: underline;
     color: #65AFFF;
+}
+
+.cuadro_users {
+    width: 800px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.list_user {
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
 }

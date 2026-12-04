@@ -1,8 +1,9 @@
 CREATE TABLE IF NOT EXISTS user (
     user_id     BIGINT AUTO_INCREMENT PRIMARY KEY,
-    user_name   VARCHAR(60) NOT NULL,
+    user_fullname   VARCHAR(60) NOT NULL,
     username    VARCHAR(15) NOT NULL,
     email       VARCHAR(100) NOT NULL,
+    password    VARCHAR(100) NOT NULL,
     user_type   VARCHAR(10) NOT NULL,
 
     CONSTRAINT uq_user_username UNIQUE (username),

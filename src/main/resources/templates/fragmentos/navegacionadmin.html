@@ -4,7 +4,10 @@
         <img th:src="@{/imagenes/tienda.png}" alt="Logo del negocio">
         <a th:href="@{/inicio}">Inicio</a>
         <a th:href="@{/menu_productos}">Menú</a>
-        <a th:if="" th:href="@{/reporte_pedidos}">Historial de pedidos</a>
-        <a th:href="@{/}">Cerrar Sesión</a>
+        <a th:href="@{/admin/reporte_pedidos}">Historial de pedidos</a>
+        <a th:href="@{/admin/reporteusuarios}">Reporte usuarios</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Cerrar sesión</button>
+        </form>
     </nav>
 </div>

@@ -19,11 +19,4 @@ public class MenuProductController {
         model.addAttribute("products", productService.getAllProduct());
         return "menuproductos";
     }
-
-    @GetMapping("/realizar_pedidos")
-    public String creacionPedidos(Model model) {
-        model.addAttribute("products", productService.getAllProduct());
-        return "crearpedidos";
-    }
-
 }

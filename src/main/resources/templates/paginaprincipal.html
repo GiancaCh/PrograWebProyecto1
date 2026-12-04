@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Negocio</title>
@@ -9,7 +9,14 @@
 
 <body>
 
-<div th:replace="fragmentos/navegacionusuario :: nav()"></div>
+<header>
+    <div sec:authorize="hasRole('REGULAR')">
+        <div th:replace="~{fragmentos/navegacionusuario :: nav()}"></div>
+    </div>
+    <div sec:authorize="hasRole('ADMIN')">
+        <div th:replace="~{fragmentos/navegacionadmin :: nav()}"></div>
+    </div>
+</header>
 
 <main class="contenedor">
     <h1>Bienvenido a la pagina del negocio</h1>
@@ -17,11 +24,11 @@
 
     <div class="cuadro">
         <div class="cuadro">
-            <h2>Mi perfil (FALTA MOSTRAR EL PERFIL DE USUARIO)</h2>
-            <p><strong>Nombre:</strong> Nombre del usuario</p>
-            <p><strong>Usuario:</strong> usuario</p>
-            <p><strong>Correo:</strong> correo@ejemplo.com</p>
-            <p><strong>Tipo:</strong> REGULAR</p>
+            <h2>Mi perfil</h2>
+            <p><strong>Nombre:</strong> [[${user.userFullName}]]</p>
+            <p><strong>Usuario:</strong> [[${user.username}]]</p>
+            <p><strong>Correo:</strong> [[${user.email}]]</p>
+            <p><strong>Tipo:</strong> [[${user.userType}]]</p>
         </div>
 
         <div class="cuadro">

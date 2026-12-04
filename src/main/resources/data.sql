@@ -1,9 +1,9 @@
 --Usuarios
-INSERT IGNORE INTO user (user_name, username, email, user_type)
-VALUES ("Jefferson Gómez Fonseca", "Jeff_gf", "jeffersongf@gmail.com", "ADMIN");
+INSERT IGNORE INTO user (user_fullname, username, email, password, user_type)
+VALUES ("Jefferson Gómez Fonseca", "Jeff_gf", "jeffersongf@gmail.com", "", "ADMIN");
 
-INSERT IGNORE INTO user (user_name, username, email, user_type)
-VALUES ("Giancarlo Chacón Chavarría", "Gian_cc", "giancc@gmail.com", "ADMIN");
+INSERT IGNORE INTO user (user_fullname, username, email, password, user_type)
+VALUES ("Giancarlo Chacón Chavarría", "Gian_cc", "giancc@gmail.com", "", "ADMIN");
 
 
 --Productos

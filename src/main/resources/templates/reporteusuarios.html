@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte Usuarios</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+    <header>
+        <div sec:authorize="hasRole('REGULAR')">
+            <div th:replace="~{fragmentos/navegacionusuario :: nav()}"></div>
+        </div>
+        <div sec:authorize="hasRole('ADMIN')">
+            <div th:replace="~{fragmentos/navegacionadmin :: nav()}"></div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <h1>Usuarios de la plataforma</h1>
+
+        <div class="cuadro cuadro_users" id="lista-usuarios">
+            <div class="cuadro_pequeno list_user" th:each="user, fila : ${users}">
+                <h3 th:text="|Usuario: ${user.username}|"></h3>
+                <h3 th:text="|Id: ${user.userId}|"></h3>
+                <h3 th:text="|Nombre completo: ${user.userFullName}|"></h3>
+                <h3 th:text="|Email: ${user.email}|"></h3>
+                <h3 th:text="|Tipo: ${user.userType}|"></h3>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>

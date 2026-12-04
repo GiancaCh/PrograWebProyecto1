@@ -9,18 +9,22 @@
 
 <body>
 
-<div th:replace="fragmentos/navegacionusuario :: nav()"></div>
-
 <main class="contenedor">
     <h1>Iniciar sesión</h1>
-    <p>Ingresá tu nombre de usuario para continuar.</p>
 
     <div class="cuadro">
-        <form>
-            <label>Nombre de usuario</label>
-            <input type="text" placeholder="Escribe el nombre de usuario">
-
-            <button type="submit" class="boton">Ingresar</button>
+        <form th:action="@{/login}" method="post">
+            <div>
+                <label for="Username">Nombre de usuario</label>
+                <input type="text" id="Username" name="username" required placeholder="Nombre de usuario">
+            </div>
+            <div>
+                <label for="Password">Password</label>
+                <input type="password" id="Password" name="password" required />
+            </div>
+            <div>
+                <button type="submit" class="boton">Ingresar</button>
+            </div>
         </form>
     </div>
 </main>

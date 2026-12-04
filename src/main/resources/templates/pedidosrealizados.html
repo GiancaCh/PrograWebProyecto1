@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Mis pedidos</title>
@@ -9,7 +9,15 @@
 
 <body>
 
-<div th:replace="fragmentos/navegacionusuario :: nav()"></div>
+<header>
+    <div sec:authorize="hasRole('REGULAR')">
+        <div th:replace="~{fragmentos/navegacionusuario :: nav()}"></div>
+    </div>
+    <div sec:authorize="hasRole('ADMIN')">
+        <div th:replace="~{fragmentos/navegacionadmin :: nav()}"></div>
+    </div>
+</header>
+
 
 <main class="contenedor">
     <h1>Mis pedidos (FALTA CONECTARLO CON BASE DE DATOS)</h1>

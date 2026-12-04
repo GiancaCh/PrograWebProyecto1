@@ -6,6 +6,8 @@
         <a th:href="@{/menu_productos}">Menú</a>
         <a th:href="@{/realizar_pedidos}">Hacer un pedido</a>
         <a th:href="@{/pedidos_realizados}">Mis pedidos</a>
-        <a th:href="@{/}">Cerrar Sesión</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Cerrar sesión</button>
+        </form>
     </nav>
 </div>
