@@ -46,4 +46,15 @@ public class UserService {
 
         return userRepository.save(newUser);
     }
+
+    public void deleteUserById(Long Id) {
+        userRepository.deleteById(Id);
+    }
+
+    public void updateToAdmin(Long id) {
+        User updateUser = userRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado con ID:" + id));
+        updateUser.setUserType(User.Type.ADMIN);
+        userRepository.save(updateUser);
+    }
 }

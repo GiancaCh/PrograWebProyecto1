@@ -1,0 +1,11 @@
+<div th:fragment="btnsActions()">
+   <form th:action="@{/admin/usuarios/eliminar/{id}(id=${user.userId})}" method="post" onsubmit="return confirm('¿Seguro que querés eliminar este usuario?');">
+       <button type="submit" class="boton">Eliminar</button>
+   </form>
+    <form th:action="@{/admin/usuarios/update/{id}(id=${user.userId})}" method="post" onsubmit="return confirm('¿Seguro que quieres hacer admin este usuario?')">
+        <button type="submit" class="boton">Hacer Admin</button>
+    </form>
+</div>
+
+
+

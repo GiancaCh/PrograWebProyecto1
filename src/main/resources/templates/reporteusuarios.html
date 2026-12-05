@@ -7,28 +7,47 @@
     <link rel="stylesheet" th:href="@{/css/styles.css}" />
 </head>
 <body>
-    <header>
-        <div sec:authorize="hasRole('REGULAR')">
-            <div th:replace="~{fragmentos/navegacionusuario :: nav()}"></div>
-        </div>
-        <div sec:authorize="hasRole('ADMIN')">
-            <div th:replace="~{fragmentos/navegacionadmin :: nav()}"></div>
-        </div>
-    </header>
 
-    <main class="contenedor">
-        <h1>Usuarios de la plataforma</h1>
+<header>
+    <div sec:authorize="hasRole('ADMIN')">
+        <div th:replace="~{fragmentos/navegacionadmin :: nav()}"></div>
+    </div>
+</header>
 
-        <div class="cuadro cuadro_users" id="lista-usuarios">
-            <div class="cuadro_pequeno list_user" th:each="user, fila : ${users}">
-                <h3 th:text="|Usuario: ${user.username}|"></h3>
-                <h3 th:text="|Id: ${user.userId}|"></h3>
-                <h3 th:text="|Nombre completo: ${user.userFullName}|"></h3>
-                <h3 th:text="|Email: ${user.email}|"></h3>
-                <h3 th:text="|Tipo: ${user.userType}|"></h3>
-            </div>
-        </div>
+<main class="contenedor">
+    <h1>Usuarios registrados</h1>
 
-    </main>
+    <p th:if="${mensaje}" th:text="${mensaje}" style="color: green;"></p>
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+    <div class="cuadro">
+        <table class="tabla">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Acción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="|${user.userId}|"></td>
+                <td th:text="|${user.username}|"></td>
+                <td th:text="|${user.userFullName}|"></td>
+                <td th:text="|${user.email}|"></td>
+                <td th:text="|${user.userType}|"></td>
+                <td>
+                    <div th:if="${user.userType.name() == 'REGULAR'}">
+                        <div th:replace="~{fragmentos/btnsActionsUser :: btnsActions()}"></div>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
 </body>
 </html>
