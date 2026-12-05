@@ -21,7 +21,7 @@ public class ReporteUsuariosController {
 
     @GetMapping("/reporteusuarios")
         public String MostrarReporteUsers(Model model) {
-            model.addAttribute("users", userService.getAllUser());
+            model.addAttribute("users", userService.getAllUsers());
             return "reporteusuarios";
         }
 
