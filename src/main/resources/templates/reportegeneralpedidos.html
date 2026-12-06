@@ -17,7 +17,7 @@
 
 
 <main class="contenedor">
-    <h1>Historial de pedidos realizados (FALTA CONECTARLO CON BASE DE DATOS)</h1>
+    <h1>Historial de pedidos realizados </h1>
     <p>Aquí podés ver los pedidos realizados por todos los clientes.</p>
 
     <div class="cuadro">
@@ -32,21 +32,26 @@
                 <th>Estado</th>
                 <th>Cambiar estado</th>
             </tr>
-            <tr>
-                <td>Pedido 1</td>
-                <td>Usuario</td>
-                <td>Fecha</td>
-                <td>Producto 1</td>
-                <td>Cantidad</td>
-                <td>Total</td>
-                <td>Estado</td>
+            <tr th:each="pedido : ${pedidos}">
+                <td th:text="${pedido.orderId}">1</td>
+                <td th:text="${pedido.username}">Usuario</td>
+                <td th:text="${#temporals.format(pedido.orderDate, 'dd/MM/yyyy')}">Fecha</td>
+                <td th:text="${pedido.productName}">Producto</td>
+                <td th:text="${pedido.productQuantity}">Cantidad</td>
+                <td th:text="'₡' + ${pedido.total}">Total</td>
+                <td th:text="${pedido.orderStatus.displayName}">Estado</td>
                 <td>
-                    <select>
-                        <option>Nuevo</option>
-                        <option>En preparación</option>
-                        <option>Entregado</option>
-                    </select>
-                    <button type="submit" class="boton">Guardar</button>
+                    <form th:action="@{/admin/cambiar_estado}" method="post"
+                          th:unless="${pedido.orderStatus.name() == 'ENTREGADO'}">
+                        <input type="hidden" name="orderId" th:value="${pedido.orderId}">
+                        <select name="estado">
+                            <option value="NUEVO" th:selected="${pedido.orderStatus.name() == 'NUEVO'}">Nuevo</option>
+                            <option value="EN_PREPARACION" th:selected="${pedido.orderStatus.name() == 'EN_PREPARACION'}">En preparación</option>
+                            <option value="ENTREGADO">Entregado</option>
+                        </select>
+                        <button type="submit" class="boton">Guardar</button>
+                    </form>
+                    <span th:if="${pedido.orderStatus.name() == 'ENTREGADO'}">Sin cambios disponibles</span>
                 </td>
             </tr>
         </table>

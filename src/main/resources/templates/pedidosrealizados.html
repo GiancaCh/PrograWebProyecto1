@@ -20,7 +20,7 @@
 
 
 <main class="contenedor">
-    <h1>Mis pedidos (FALTA CONECTARLO CON BASE DE DATOS)</h1>
+    <h1>Mis pedidos</h1>
     <p>Aquí podés consultar los pedidos que has realizado.</p>
 
     <div class="cuadro">
@@ -33,13 +33,13 @@
                 <th>Total</th>
                 <th>Estado</th>
             </tr>
-            <tr>
-                <td>Pedido 1</td>
-                <td>Fecha</td>
-                <td>Producto 1</td>
-                <td>Cantidad</td>
-                <td>Total</td>
-                <td>Estado</td>
+            <tr th:each="pedido : ${pedidos}">
+                <td th:text="${pedido.orderId}">1</td>
+                <td th:text="${#temporals.format(pedido.orderDate, 'dd/MM/yyyy')}">Fecha</td>
+                <td th:text="${pedido.productName}">Producto</td>
+                <td th:text="${pedido.productQuantity}">Cantidad</td>
+                <td th:text="'₡' + ${pedido.total}">Total</td>
+                <td th:text="${pedido.orderStatus.displayName}">Estado</td>
             </tr>
         </table>
     </div>

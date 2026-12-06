@@ -22,18 +22,19 @@
     <p>Seleccioná el producto y la cantidad que querés pedir.</p>
 
     <div class="cuadro">
-        <form>
+        <form th:action="@{/realizar_pedidos}" method="post">
             <label>Producto</label>
-            <select>
+            <select name="productId">
                 <option th:each="producto : ${products}"
                         th:value="${producto.productId}"
                         th:text="${producto.productName} + ' (En stock: ' + ${producto.stockQuantity} + ')'"
-                        th:disabled="${producto.stockQuantity <= 0}">Producto</option>
+                        th:disabled="${producto.stockQuantity <= 0}">Producto
+                </option>
             </select>
             <p class="stock_producto">Entre paréntesis se muestra el stock disponible de cada producto.</p>
 
             <label>Cantidad</label>
-            <input placeholder="Digite la cantidad que desea del producto" type="number" value="1" min="1" max="25">
+            <input name="cantidad" placeholder="Digite la cantidad que desea del producto" type="number" value="1" min="1" max="25">
             <p class="stock_producto">Maximo 25 por pedido.</p>
             <button type="submit" class="boton">Crear pedido</button>
         </form>

@@ -5,6 +5,7 @@ import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
+import org.springframework.data.annotation.Transient;
 
 import java.time.LocalDateTime;
 
@@ -26,6 +27,13 @@ public class StoreOrder {
     private Long userId;
     @Column("product_id")
     private Long productId;
+
+    @Transient
+    private String productName;
+    @Transient
+    private String username;
+    @Transient
+    private Integer total;
 
     public enum Status {
         NUEVO("Nuevo"),
